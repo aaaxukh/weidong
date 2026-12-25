@@ -1,0 +1,1602 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>微动一下</title>
+  <style>
+        .site-footer {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.8;
+      padding: 8px 12px 0;
+      margin-top: -8px;
+    }
+    .site-footer a {
+      color: var(--primary-dark);
+      text-decoration: none;
+      border-bottom: 1px dashed var(--primary);
+    }
+    .site-footer a:hover {
+      color: var(--primary);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #faf8f5;
+      --primary: #7cb342;
+      --primary-dark: #689f38;
+      --text: #333333;
+      --muted: #777777;
+      --light-green: #f1f8e9;
+      --border-green: #e8f5e9;
+      --card-radius: 16px;
+      --shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.6;
+      padding: 32px 16px 48px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container { max-width: 800px; margin: 0 auto; }
+
+    header { text-align: center; margin-bottom: 36px; }
+    header h1 { font-size: 2.1rem; color: var(--primary-dark); margin-bottom: 8px; letter-spacing: 1px; }
+    header p { font-size: 1rem; color: var(--muted); }
+
+    .section-card {
+      background-color: #ffffff;
+      border-radius: var(--card-radius);
+      box-shadow: var(--shadow);
+      padding: 28px;
+      margin-bottom: 28px;
+      border: 1px solid var(--border-green);
+      transition: box-shadow 0.2s ease;
+    }
+    .section-card:hover { box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08); }
+
+    .section-card h2 {
+      font-size: 1.25rem;
+      color: var(--primary-dark);
+      margin-bottom: 18px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--border-green);
+    }
+
+    /* 模块1 */
+    .lazy-box { text-align: center; }
+    .lazy-btn {
+      background-color: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 30px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 3px 10px rgba(124, 179, 66, 0.3);
+    }
+    .lazy-btn:hover {
+      background-color: var(--primary-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 5px 14px rgba(124, 179, 66, 0.35);
+    }
+    .lazy-btn:active { transform: translateY(0); }
+
+    .lazy-result {
+      margin-top: 22px;
+      padding: 20px;
+      background-color: var(--light-green);
+      border-radius: 14px;
+      display: none;
+      text-align: left;
+    }
+    .lazy-result.show {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .lazy-text-area { flex: 1 1 220px; }
+    .lazy-persuade {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--primary-dark);
+      margin-bottom: 12px;
+      text-align: left;
+    }
+    .lazy-action-tag {
+      display: inline-block;
+      background-color: var(--primary);
+      color: #ffffff;
+      padding: 6px 18px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      box-shadow: 0 2px 6px rgba(124, 179, 66, 0.25);
+    }
+
+    .demo-area {
+      width: 170px;
+      flex: 0 0 170px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .demo-stage {
+      width: 140px;
+      height: 160px;
+      background: #ffffff;
+      border-radius: 14px;
+      border: 1px solid #dcedc8;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 8px;
+    }
+
+    .stickman {
+      position: relative;
+      width: 70px;
+      height: 124px;
+      transform-origin: bottom center;
+    }
+    .stickman .head {
+      width: 24px; height: 24px; border: 3px solid var(--primary-dark); border-radius: 50%;
+      position: absolute; left: 23px; top: 0; background: #e8f5e9; z-index: 3;
+    }
+    .stickman .body {
+      width: 4px; height: 38px; background: var(--primary-dark);
+      position: absolute; left: 33px; top: 26px; border-radius: 2px; z-index: 1;
+    }
+    .stickman .arm {
+      width: 4px; height: 28px; background: var(--primary-dark);
+      position: absolute; top: 30px; border-radius: 2px; transform-origin: top center; z-index: 1;
+    }
+    .stickman .arm.left { left: 27px; }
+    .stickman .arm.right { left: 39px; }
+    .stickman .arm::after {
+      content: ""; position: absolute; bottom: -6px; left: -3px;
+      width: 10px; height: 10px; border: 2px solid var(--primary-dark);
+      border-radius: 50%; background: #e8f5e9;
+    }
+    .stickman .leg {
+      width: 4px; height: 36px; background: var(--primary-dark);
+      position: absolute; top: 62px; border-radius: 2px; transform-origin: top center; z-index: 1;
+    }
+    .stickman .leg.left { left: 28px; }
+    .stickman .leg.right { left: 40px; }
+    .stickman .leg::after {
+      content: ""; position: absolute; bottom: -4px; left: -4px;
+      width: 12px; height: 7px; border: 2px solid var(--primary-dark);
+      border-radius: 50%; background: #e8f5e9;
+    }
+
+    /* 动画 */
+    .anim-march .stickman { animation: marchBody 0.9s ease-in-out infinite; }
+    .anim-march .arm.left { animation: marchArmL 0.9s ease-in-out infinite; }
+    .anim-march .arm.right { animation: marchArmR 0.9s ease-in-out infinite; }
+    .anim-march .leg.left { animation: marchLegL 0.9s ease-in-out infinite; }
+    .anim-march .leg.right { animation: marchLegR 0.9s ease-in-out infinite; }
+    @keyframes marchBody { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-4px);} }
+    @keyframes marchArmL { 0%,100%{transform:rotate(20deg);} 50%{transform:rotate(-32deg);} }
+    @keyframes marchArmR { 0%,100%{transform:rotate(-20deg);} 50%{transform:rotate(32deg);} }
+    @keyframes marchLegL { 0%,100%{transform:rotate(10deg);} 50%{transform:rotate(-18deg);} }
+    @keyframes marchLegR { 0%,100%{transform:rotate(-10deg);} 50%{transform:rotate(18deg);} }
+
+    .anim-stretch .stickman { animation: stretchBody 1.8s ease-in-out infinite; }
+    .anim-stretch .arm.left { animation: stretchArmL 1.8s ease-in-out infinite; }
+    .anim-stretch .arm.right { animation: stretchArmR 1.8s ease-in-out infinite; }
+    .anim-stretch .head { animation: stretchHead 1.8s ease-in-out infinite; }
+    @keyframes stretchBody { 0%,100%{transform:scaleY(1);} 40%{transform:scaleY(1.05) translateY(-3px);} 70%{transform:scaleY(0.98);} }
+    @keyframes stretchArmL { 0%,100%{transform:rotate(15deg);} 40%{transform:rotate(150deg);} 70%{transform:rotate(15deg);} }
+    @keyframes stretchArmR { 0%,100%{transform:rotate(-15deg);} 40%{transform:rotate(-150deg);} 70%{transform:rotate(-15deg);} }
+    @keyframes stretchHead { 0%,100%{transform:translateY(0);} 40%{transform:translateY(-3px);} }
+
+    .anim-chest .arm.left { animation: chestArmL 1s ease-in-out infinite; }
+    .anim-chest .arm.right { animation: chestArmR 1s ease-in-out infinite; }
+    @keyframes chestArmL { 0%,100%{transform:rotate(70deg);} 50%{transform:rotate(12deg);} }
+    @keyframes chestArmR { 0%,100%{transform:rotate(-70deg);} 50%{transform:rotate(-12deg);} }
+
+    .anim-wall .stickman { animation: wallSway 2.4s ease-in-out infinite; }
+    @keyframes wallSway { 0%,100%{transform:translateX(0);} 50%{transform:translateX(-2px);} }
+
+    .anim-tiptoe .stickman { animation: tiptoe 0.8s ease-in-out infinite; }
+    @keyframes tiptoe { 0%,100%{transform:translateY(0) scaleY(1);} 50%{transform:translateY(-5px) scaleY(1.03);} }
+
+    .anim-circles .arm.left { animation: circleArm 1.2s linear infinite; }
+    .anim-circles .arm.right { animation: circleArm 1.2s linear infinite reverse; }
+    @keyframes circleArm { 0%{transform:rotate(0deg);} 25%{transform:rotate(45deg);} 50%{transform:rotate(0deg);} 75%{transform:rotate(-45deg);} 100%{transform:rotate(0deg);} }
+
+    .anim-headturn .head { animation: headTurn 1.6s ease-in-out infinite; }
+    @keyframes headTurn { 0%,100%{transform:translateX(0);} 25%{transform:translateX(-4px);} 75%{transform:translateX(4px);} }
+
+    .anim-breathe .stickman { animation: breathe 2.4s ease-in-out infinite; }
+    .anim-breathe .arm.left, .anim-breathe .arm.right { animation: breatheArm 2.4s ease-in-out infinite; }
+    @keyframes breathe { 0%,100%{transform:scale(1);} 50%{transform:scale(1.03);} }
+    @keyframes breatheArm { 0%,100%{transform:rotate(15deg);} 50%{transform:rotate(40deg);} }
+
+    .anim-walk .stickman { animation: walkBody 1.1s ease-in-out infinite; }
+    .anim-walk .arm.left { animation: walkArmL 1.1s ease-in-out infinite; }
+    .anim-walk .arm.right { animation: walkArmR 1.1s ease-in-out infinite; }
+    .anim-walk .leg.left { animation: walkLegL 1.1s ease-in-out infinite; }
+    .anim-walk .leg.right { animation: walkLegR 1.1s ease-in-out infinite; }
+    @keyframes walkBody { 0%,100%{transform:translateX(-2px);} 50%{transform:translateX(2px);} }
+    @keyframes walkArmL { 0%,100%{transform:rotate(16deg);} 50%{transform:rotate(-16deg);} }
+    @keyframes walkArmR { 0%,100%{transform:rotate(-16deg);} 50%{transform:rotate(16deg);} }
+    @keyframes walkLegL { 0%,100%{transform:rotate(10deg);} 50%{transform:rotate(-10deg);} }
+    @keyframes walkLegR { 0%,100%{transform:rotate(-10deg);} 50%{transform:rotate(10deg);} }
+
+    .anim-shrug .stickman { animation: shrug 1s ease-in-out infinite; }
+    @keyframes shrug { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-4px) scaleY(1.02);} }
+
+    .anim-squat .stickman { animation: squatBody 1.4s ease-in-out infinite; }
+    .anim-squat .arm.left, .anim-squat .arm.right { animation: squatArm 1.4s ease-in-out infinite; }
+    @keyframes squatBody { 0%,100%{transform:translateY(0) scaleY(1);} 50%{transform:translateY(16px) scaleY(0.8);} }
+    @keyframes squatArm { 0%,100%{transform:rotate(15deg);} 50%{transform:rotate(75deg);} }
+
+    .anim-highknee .leg.left { animation: highKneeL 0.7s ease-in-out infinite; }
+    .anim-highknee .leg.right { animation: highKneeR 0.7s ease-in-out infinite; }
+    .anim-highknee .arm.left { animation: marchArmL 0.7s ease-in-out infinite; }
+    .anim-highknee .arm.right { animation: marchArmR 0.7s ease-in-out infinite; }
+    @keyframes highKneeL { 0%,100%{transform:rotate(8deg);} 50%{transform:rotate(-58deg);} }
+    @keyframes highKneeR { 0%,100%{transform:rotate(-8deg);} 50%{transform:rotate(58deg);} }
+
+    .anim-sidebend .stickman { animation: sideBend 1.8s ease-in-out infinite; }
+    @keyframes sideBend { 0%,100%{transform:rotate(0deg);} 25%{transform:rotate(8deg);} 75%{transform:rotate(-8deg);} }
+
+    .anim-jump .stickman { animation: jumpBody 0.8s ease-in-out infinite; }
+    @keyframes jumpBody { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-10px);} }
+
+    .anim-wallpush .stickman { animation: wallPush 1.2s ease-in-out infinite; }
+    @keyframes wallPush { 0%,100%{transform:rotate(0deg) translateX(0);} 50%{transform:rotate(-7deg) translateX(-3px);} }
+
+    .anim-kneetwist .leg.left, .anim-kneetwist .leg.right { animation: kneeTwist 1.2s ease-in-out infinite; }
+    @keyframes kneeTwist { 0%,100%{transform:rotate(0deg);} 50%{transform:rotate(-30deg);} }
+
+    .anim-lunge .stickman { animation: lunge 1.5s ease-in-out infinite; }
+    .anim-lunge .leg.left { animation: lungeLeg 1.5s ease-in-out infinite; }
+    @keyframes lunge { 0%,100%{transform:translateY(0);} 50%{transform:translateY(10px);} }
+    @keyframes lungeLeg { 0%,100%{transform:rotate(0deg);} 50%{transform:rotate(-22deg);} }
+
+    .anim-jack .arm.left { animation: jackArmL 0.9s ease-in-out infinite; }
+    .anim-jack .arm.right { animation: jackArmR 0.9s ease-in-out infinite; }
+    .anim-jack .leg.left { animation: jackLegL 0.9s ease-in-out infinite; }
+    .anim-jack .leg.right { animation: jackLegR 0.9s ease-in-out infinite; }
+    .anim-jack .stickman { animation: jumpBody 0.9s ease-in-out infinite; }
+    @keyframes jackArmL { 0%,100%{transform:rotate(8deg);} 50%{transform:rotate(145deg);} }
+    @keyframes jackArmR { 0%,100%{transform:rotate(-8deg);} 50%{transform:rotate(-145deg);} }
+    @keyframes jackLegL { 0%,100%{transform:rotate(3deg);} 50%{transform:rotate(-22deg);} }
+    @keyframes jackLegR { 0%,100%{transform:rotate(-3deg);} 50%{transform:rotate(22deg);} }
+
+    .anim-leglift .leg.left { animation: legLift 1.1s ease-in-out infinite; }
+    @keyframes legLift { 0%,100%{transform:rotate(0deg);} 50%{transform:rotate(-45deg);} }
+
+    .anim-kickback .leg.right { animation: kickBack 1s ease-in-out infinite; }
+    @keyframes kickBack { 0%,100%{transform:rotate(0deg);} 50%{transform:rotate(32deg);} }
+
+    .anim-wallsit .stickman { animation: wallSit 2.4s ease-in-out infinite; }
+    @keyframes wallSit { 0%,100%{transform:translateY(6px) scaleY(0.9);} 50%{transform:translateY(6px) scaleY(0.9);} }
+
+    .anim-plank .stickman { animation: plankShake 1.8s ease-in-out infinite; }
+    @keyframes plankShake { 0%,100%{transform:rotate(68deg) translateY(-16px);} 50%{transform:rotate(66deg) translateY(-16px);} }
+
+    .anim-bridge .stickman { animation: bridge 1.6s ease-in-out infinite; }
+    @keyframes bridge { 0%,100%{transform:rotate(68deg) translateY(-16px);} 50%{transform:rotate(54deg) translateY(-20px);} }
+
+    .anim-bend .stickman { animation: bendForward 1.8s ease-in-out infinite; }
+    @keyframes bendForward { 0%,100%{transform:rotate(0deg);} 50%{transform:rotate(32deg) translateY(6px);} }
+
+    .anim-sidelift .leg.right { animation: sideLift 1s ease-in-out infinite; }
+    @keyframes sideLift { 0%,100%{transform:rotate(-6deg);} 50%{transform:rotate(28deg);} }
+
+    .anim-pushup .stickman { animation: pushup 1.2s ease-in-out infinite; }
+    @keyframes pushup { 0%,100%{transform:rotate(68deg) translateY(-15px);} 50%{transform:rotate(68deg) translateY(-9px);} }
+
+    .anim-burpee .stickman { animation: burpee 1.8s ease-in-out infinite; }
+    @keyframes burpee { 0%,100%{transform:translateY(0) rotate(0);} 30%{transform:translateY(14px) rotate(0);} 60%{transform:translateY(-9px) rotate(0);} }
+
+    .anim-mountain .leg.left, .anim-mountain .leg.right { animation: mountain 0.7s ease-in-out infinite alternate; }
+    @keyframes mountain { from{transform:rotate(0deg);} to{transform:rotate(-38deg);} }
+
+    .anim-crunch .stickman { animation: crunch 1.3s ease-in-out infinite; }
+    @keyframes crunch { 0%,100%{transform:rotate(68deg) translateY(-16px);} 50%{transform:rotate(48deg) translateY(-18px);} }
+
+    .anim-twist .stickman { animation: twist 1.4s ease-in-out infinite; }
+    @keyframes twist { 0%,100%{transform:rotate(0deg);} 25%{transform:rotate(10deg);} 75%{transform:rotate(-10deg);} }
+
+    .anim-lunge2 .stickman { animation: lunge2 1.4s ease-in-out infinite; }
+    @keyframes lunge2 { 0%,100%{transform:translateY(0);} 50%{transform:translateY(12px);} }
+
+    .anim-sprint .arm.left { animation: sprintArmL 0.45s ease-in-out infinite; }
+    .anim-sprint .arm.right { animation: sprintArmR 0.45s ease-in-out infinite; }
+    .anim-sprint .leg.left { animation: sprintLegL 0.45s ease-in-out infinite; }
+    .anim-sprint .leg.right { animation: sprintLegR 0.45s ease-in-out infinite; }
+    @keyframes sprintArmL { 0%,100%{transform:rotate(32deg);} 50%{transform:rotate(-40deg);} }
+    @keyframes sprintArmR { 0%,100%{transform:rotate(-32deg);} 50%{transform:rotate(40deg);} }
+    @keyframes sprintLegL { 0%,100%{transform:rotate(22deg);} 50%{transform:rotate(-30deg);} }
+    @keyframes sprintLegR { 0%,100%{transform:rotate(-22deg);} 50%{transform:rotate(30deg);} }
+
+    .anim-shoulder .arm.left, .anim-shoulder .arm.right { animation: touchShoulder 1s ease-in-out infinite; }
+    @keyframes touchShoulder { 0%,100%{transform:rotate(15deg);} 50%{transform:rotate(88deg);} }
+
+    .anim-singleleg .leg.left { animation: singleLeg 2s ease-in-out infinite; }
+    @keyframes singleLeg { 0%,100%{transform:rotate(0deg);} 50%{transform:rotate(-16deg);} }
+
+    .anim-sideplank .stickman { animation: sidePlank 2s ease-in-out infinite; }
+    @keyframes sidePlank { 0%,100%{transform:rotate(40deg) translateY(-8px);} 50%{transform:rotate(38deg) translateY(-8px);} }
+
+    .anim-backlunge .stickman { animation: backLunge 1.4s ease-in-out infinite; }
+    @keyframes backLunge { 0%,100%{transform:translateX(0);} 50%{transform:translateX(-6px) translateY(6px);} }
+
+    .anim-pushup-twist .stickman { animation: pushupTwist 1.6s ease-in-out infinite; }
+    @keyframes pushupTwist { 0%,100%{transform:rotate(68deg) translateY(-15px);} 50%{transform:rotate(58deg) translateY(-12px);} }
+
+    .demo-caption {
+      margin-top: 8px;
+      font-size: 0.8rem;
+      color: #558b2f;
+      background: var(--light-green);
+      padding: 4px 12px;
+      border-radius: 999px;
+      text-align: center;
+      min-height: 24px;
+    }
+
+    /* 模块2 */
+    .fact-box { text-align: center; }
+    .fact-card {
+      background-color: var(--light-green);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 16px;
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--primary-dark);
+      min-height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      border: 1px solid #dcedc8;
+    }
+    .fact-emoji {
+      font-size: 2rem; line-height: 1; flex-shrink: 0;
+      animation: emojiWiggle 1.8s ease-in-out infinite;
+    }
+    @keyframes emojiWiggle {
+      0%, 100% { transform: rotate(-6deg) scale(1); }
+      50% { transform: rotate(6deg) scale(1.08); }
+    }
+    .fact-text { text-align: left; }
+    .fact-btn {
+      background-color: var(--primary); color: #ffffff; border: none; border-radius: 999px;
+      padding: 10px 26px; font-size: 0.95rem; cursor: pointer; transition: all 0.2s ease;
+      box-shadow: 0 3px 10px rgba(124, 179, 66, 0.3);
+    }
+    .fact-btn:hover {
+      background-color: var(--primary-dark); transform: translateY(-2px);
+      box-shadow: 0 5px 14px rgba(124, 179, 66, 0.35);
+    }
+    .fact-btn:active { transform: translateY(0); }
+
+    /* 模块3 */
+    .stretch-filters {
+      display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; justify-content: center;
+    }
+    .filter-btn {
+      background-color: #ffffff; color: var(--primary-dark); border: 1px solid var(--primary);
+      border-radius: 999px; padding: 7px 18px; font-size: 0.9rem; cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .filter-btn:hover { background-color: var(--light-green); transform: translateY(-1px); }
+    .filter-btn.active {
+      background-color: var(--primary); color: #ffffff;
+      box-shadow: 0 2px 8px rgba(124, 179, 66, 0.3);
+    }
+
+    .stretch-part-group { margin-bottom: 24px; }
+    .stretch-part-group:last-child { margin-bottom: 0; }
+    .stretch-part-title {
+      font-size: 1rem; font-weight: 600; color: var(--primary-dark);
+      margin-bottom: 12px; padding-left: 10px; border-left: 4px solid var(--primary);
+    }
+
+    .stretch-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px;
+    }
+    .stretch-card {
+      background-color: var(--light-green); border-radius: 12px; padding: 14px;
+      cursor: pointer; transition: all 0.2s ease; border: 1px solid #dcedc8;
+      text-align: left; display: flex; flex-direction: column;
+    }
+    .stretch-card:hover {
+      transform: translateY(-3px); box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
+      border-color: var(--primary);
+    }
+    .stretch-header {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      gap: 8px; margin-bottom: 8px;
+    }
+    .stretch-name { font-size: 0.98rem; font-weight: 600; color: var(--primary-dark); }
+    .stretch-time {
+      font-size: 0.75rem; color: #558b2f; background-color: #ffffff;
+      padding: 2px 8px; border-radius: 999px; white-space: nowrap;
+    }
+    .stretch-tags { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .stretch-muscle {
+      display: inline-block; font-size: 0.75rem; color: #ffffff;
+      background-color: var(--primary); padding: 2px 8px; border-radius: 999px;
+    }
+    .stretch-difficulty {
+      display: inline-block; font-size: 0.75rem; padding: 2px 8px; border-radius: 999px;
+      border: 1px solid var(--primary); color: var(--primary-dark); background-color: #ffffff;
+    }
+    .stretch-difficulty.medium {
+      background-color: #ffecb3; border-color: #ffb300; color: #e65100;
+    }
+    .stretch-hint { font-size: 0.72rem; color: #888888; margin-top: 8px; }
+
+    /* 浮窗内视频链接按钮 */
+    .stretch-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--primary);
+      border: 1px solid var(--primary);
+      transition: all 0.2s ease;
+    }
+    .stretch-link:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+    .stretch-link::after { content: "↗"; font-size: 0.75rem; }
+
+    /* 浮动卡片 */
+    .float-card {
+      position: fixed; width: 280px; background: #ffffff; border-radius: 16px;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.22); border: 1px solid #c5e1a5;
+      z-index: 1000; overflow: hidden; animation: popIn 0.18s ease-out; user-select: none;
+    }
+    @keyframes popIn { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: scale(1); } }
+    .float-card-header {
+      background: var(--primary); color: #ffffff; padding: 10px 14px; cursor: move;
+      display: flex; justify-content: space-between; align-items: center;
+      font-weight: 600; font-size: 0.95rem;
+    }
+    .float-card-close {
+      background: rgba(255, 255, 255, 0.25); border: none; color: #ffffff; cursor: pointer;
+      border-radius: 50%; width: 24px; height: 24px;
+      display: flex; align-items: center; justify-content: center; font-size: 1rem;
+      transition: background 0.2s ease;
+    }
+    .float-card-close:hover { background: rgba(255, 255, 255, 0.4); }
+    .float-card-body {
+      padding: 14px; font-size: 0.88rem; color: var(--text);
+      overflow: visible;
+    }
+    .float-card-body p { margin-bottom: 8px; }
+    .float-card-body strong { color: var(--primary-dark); }
+    .float-card-meta { display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+    .float-card-meta span {
+      font-size: 0.75rem; padding: 2px 8px; border-radius: 999px;
+      background: var(--light-green); color: var(--primary-dark);
+    }
+
+    .float-limit-tip {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+      background: rgba(51, 51, 51, 0.92); color: #ffffff;
+      padding: 8px 18px; border-radius: 999px; font-size: 0.85rem; z-index: 2000;
+      opacity: 0; transition: opacity 0.25s ease; pointer-events: none;
+    }
+    .float-limit-tip.show { opacity: 1; }
+
+    /* 模块4 */
+    .checkin-box { text-align: center; position: relative; }
+    .checkin-count { font-size: 1rem; font-weight: 600; color: var(--primary-dark); margin-bottom: 16px; }
+    .checkin-btn {
+      background-color: var(--primary); color: #ffffff; border: none;
+      border-radius: 999px; padding: 12px 30px; font-size: 1rem;
+      cursor: pointer; transition: all 0.2s ease;
+      box-shadow: 0 3px 10px rgba(124, 179, 66, 0.3);
+      margin-bottom: 14px; position: relative; z-index: 2;
+      user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+    }
+    .checkin-btn:hover {
+      background-color: var(--primary-dark); transform: translateY(-2px);
+      box-shadow: 0 5px 14px rgba(124, 179, 66, 0.35);
+    }
+    .checkin-btn:active { transform: translateY(0); }
+
+    .checkin-msg {
+      min-height: 54px; font-size: 0.95rem; color: var(--primary-dark);
+      margin-bottom: 14px; padding: 0 8px; position: relative; z-index: 2;
+    }
+    .checkin-msg .tease {
+      display: block; margin-top: 4px; color: #ef6c00; font-weight: 600;
+    }
+
+    .checkin-grid {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px;
+      max-width: 420px; margin: 0 auto; position: relative; z-index: 2;
+    }
+    .checkin-cell {
+      aspect-ratio: 1 / 1; background-color: #f5f5f5; border: 1px solid #dcedc8;
+      border-radius: 10px; display: flex; align-items: center; justify-content: center;
+      font-size: 0.85rem; color: #999999; transition: all 0.2s ease; user-select: none;
+    }
+    .checkin-cell.lit {
+      background-color: #c5e1a5; color: var(--primary-dark); font-weight: 600;
+      border-color: var(--primary); box-shadow: 0 2px 8px rgba(124, 179, 66, 0.25);
+    }
+
+    /* 掉落 Emoji */
+    .emoji-layer {
+      position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+      pointer-events: none; overflow: hidden; z-index: 3000;
+    }
+    .falling-emoji {
+      position: fixed; top: -40px; font-size: 26px; line-height: 1;
+      user-select: none; pointer-events: none; will-change: transform, opacity;
+      animation: fallAndFade linear forwards;
+    }
+    @keyframes fallAndFade {
+      0% { opacity: 0.95; transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
+      30% { opacity: 0.85; }
+      100% { opacity: 0; transform: translate3d(var(--drift-x, 20px), 110vh, 0) scale(1.08) rotate(var(--rot, 20deg)); }
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 20px 12px 40px; }
+      header h1 { font-size: 1.65rem; }
+      .section-card { padding: 18px; border-radius: 14px; margin-bottom: 20px; }
+      .lazy-result.show { flex-direction: column; align-items: stretch; }
+      .demo-area { width: 100%; flex: none; order: -1; }
+      .demo-stage { width: 100%; height: 160px; }
+      .fact-card { flex-direction: column; text-align: center; }
+      .fact-text { text-align: center; }
+      .stretch-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+      .float-card { width: 260px; }
+      .checkin-grid { grid-template-columns: repeat(5, 1fr); gap: 8px; }
+      .falling-emoji { font-size: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>微动一下</h1>
+      <p>不卷重量，只帮你迈出最小一步</p>
+    </header>
+
+    <section class="section-card">
+      <h2>1. 今天不想练</h2>
+      <div class="lazy-box">
+        <button class="lazy-btn" id="lazyBtn">点我，给我一个动的理由</button>
+        <div class="lazy-result" id="lazyResult">
+          <div class="demo-area">
+            <div class="demo-stage anim-march" id="demoStage">
+              <div class="stickman">
+                <div class="head"></div>
+                <div class="body"></div>
+                <div class="arm left"></div>
+                <div class="arm right"></div>
+                <div class="leg left"></div>
+                <div class="leg right"></div>
+              </div>
+            </div>
+            <div class="demo-caption" id="demoCaption">请看这里哦～</div>
+          </div>
+          <div class="lazy-text-area">
+            <p class="lazy-persuade" id="lazyPersuade"></p>
+            <span class="lazy-action-tag" id="lazyAction"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>2. 一句话常识</h2>
+      <div class="fact-box">
+        <div class="fact-card" id="factCard">
+          <span class="fact-emoji" id="factEmoji">🔥</span>
+          <span class="fact-text" id="factText">热身不是拉伸，是让身体热起来。</span>
+        </div>
+        <button class="fact-btn" id="factBtn">换一条</button>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>3. 工位拉伸</h2>
+      <div class="stretch-filters" id="stretchFilters">
+        <button class="filter-btn active" data-part="全部">全部</button>
+        <button class="filter-btn" data-part="脖子">脖子</button>
+        <button class="filter-btn" data-part="肩">肩</button>
+        <button class="filter-btn" data-part="腰">腰</button>
+        <button class="filter-btn" data-part="手腕">手腕</button>
+      </div>
+      <div id="stretchContainer"></div>
+    </section>
+
+    <section class="section-card">
+      <h2>4. 30天打卡</h2>
+      <div class="checkin-box">
+        <div class="checkin-count" id="checkinCount">已点亮 0 / 30</div>
+        <button class="checkin-btn" id="checkinBtn">今日打卡</button>
+        <div class="checkin-msg" id="checkinMsg"></div>
+        <div class="checkin-grid" id="checkinGrid"></div>
+      </div>
+    </section>
+        <footer class="site-footer">
+      网站一直在不断完善，但碍于个人能力有限，如若给您带来不好的体验，我深表歉意。同时如果您有好的建议可以联系
+      <a href="mailto:a3153303823@163.com">a3153303823@163.com</a>
+    </footer>
+  </div>
+
+  <div class="float-limit-tip" id="floatLimitTip">最多同时打开 4 张卡片哦</div>
+  <div class="emoji-layer" id="emojiLayer"></div>
+
+  <script>
+    const persuades = [
+      "今天别再摆烂了哈，再躺下去人都沾床上了。", "床跟你没领证，不用这么不离不弃。",
+      "你不是在休息，你是在给懒找理由。", "再不站起来，身上的肉都要开派对了。",
+      "健身房不去就算了，站起来走两步总行吧？", "别跟我说没时间，刷手机的时间够你深蹲一百次了。",
+      "再躺着，人真要跟床单长在一起了。", "你以为你在充电，其实你在待机耗电。",
+      "今天不动，明天只会更不想动，恶性循环懂不懂？", "你的沙发已经受不了你的重量了，放过它吧。",
+      "再不练，下次爬楼梯都要扶墙了。", "别等明天，明天的你也会继续找借口。",
+      "衣服都替你着急，再胖两斤它就不认你了。", "你这不叫佛系，这叫放弃治疗。",
+      "肌肉不会自己长出来，除非你姓王名肌肉。", "站起来吧，椅子都快被你坐出坑了。",
+      "你现在的运动量，连乌龟看了都摇头。", "别刷了，再刷也刷不出马甲线。",
+      "今天不练，以后拍照只能开十级美颜。", "你不是累，你是懒得很清醒。",
+      "再不动，地铁上的孕妇都得给你让座。", "你以为自己在养精蓄锐，其实在养膘。",
+      "站起来伸个懒腰，不丢人，躺着才丢人。", "你的床快认不出你站着的模样了。",
+      "别让今天的懒惰，变成明天的后悔。", "练五分钟不会怎样，但不练你会越来越懒。",
+      "再躺下去，颈椎和腰都要联名投诉了。", "你那点运动量，朋友圈步数都替你脸红。",
+      "起来动动，别让体重秤预测你明天的心情。", "你现在唯一的腹肌，是笑出来的褶子。",
+      "别等了，状态这玩意儿等不来，得先动起来。", "再不动，衣服扣子都要成精抗议了。",
+      "不是让你去举铁，是让你别举着手机不撒手。", "你不动，脂肪可从来没休息过。",
+      "站起来吧，人总得有个活人的样子。", "别跟沙发谈恋爱，它不养你。",
+      "再躺两小时，你都能长出蘑菇了。", "你的身体不是充电宝，躺着充不进电的。",
+      "今天不迈出一步，明天还得从负数开始。", "你以为在放松，其实在给身体放长假。",
+      "别装死，起来动两下，证明你还活着。", "你不动，你的腰已经开始写遗书了。",
+      "站起来走两步，顺便看看外面的世界还在不在。", "健身房老板不怕你不去，怕的是你再也见不到他。",
+      "别让“明天开始”成为你的人生格言。", "再不动，你连追公交车都要提前一站下车。",
+      "你嘴上说要减肥，身体却诚实地黏在椅子上。", "躺着刷手机不叫休息，叫慢性自杀。",
+      "动一动，不然你连呼吸都显得太轻松了。", "少刷十分钟视频，够你做一组深蹲了。",
+      "你不是没时间，你是没把时间当回事。", "起来吧，别让人以为你被床封印了。",
+      "不动也行，记得提前办张腰肌劳损会员卡。", "你再躺，脂肪都要给你颁个终身成就奖了。",
+      "动一下，不用惊天动地，挪个屁股就行。", "你今天最大的运动，别只是翻了个身。",
+      "别再骗自己了，你根本不累，你就是懒。", "起来，别让体重秤独自承受一切。",
+      "你能躺着刷两小时手机，就不能站五分钟？", "再不动，裤子很快要跟不上你的腰围了。",
+      "别以为穿宽松衣服就能藏住，走路都晃了。", "今天不动，明天裤腰带的孔又要往外挪了。",
+      "你的心跳，除了看到八卦时，平时都太闲了。", "站起来，拉伸一下，比再刷十条视频有用。",
+      "你不运动，脂肪倒挺自律，天天准时上班。", "别把懒惰当享受，你只是不想努力而已。",
+      "起床和起身，总得先完成一个吧？", "你身上的肉比你勤快，它一直在长。",
+      "动一动吧，再懒下去都对不起“年轻”两个字。", "别等衣服穿不上了才想起来，那时候晚了。",
+      "你现在流的汗，以后会变成朋友圈的点赞。", "别让未来的你，讨厌现在一动不动的自己。",
+      "起来，哪怕原地蹦三下，也比不动强。", "你躺着的时候，脂肪正在偷偷加班。",
+      "不动就不动吧，至少别一边躺着一边喊减肥。", "你的大腿已经抗议了，它们不想再坐一天。",
+      "站起来晃两下，别让屁股跟椅子焊死。", "你刷到的健身视频，不是用来看别人练的。",
+      "今天再懒下去，明天连起床都费劲。", "别怕动作丑，没人看你，先站起来再说。",
+      "你不动，时间也在动，差距就是这么拉开的。", "别把“我很忙”挂嘴边，忙的人根本没空在这刷。",
+      "站起来，做两个蹲起，证明你不是纸片人。", "你不是没体力，你是没把体力从床上叫醒。",
+      "再躺一会儿，你就能直接进博物馆躺展区了。", "你的肌肉正在办离职手续，快挽留一下。",
+      "别让“葛优躺”变成你的终身姿势。", "走两步，不然你今天唯一的步数是去厕所。",
+      "你动的次数，还没有你刷新的次数多。", "起来，你的身体还没到退休年纪。",
+      "别躺着等奇迹，奇迹也在等你站起来。", "你不动，膝盖都要忘了怎么打弯了。",
+      "再坐着，你的脊柱要弯成问号了。", "站起来抖一抖，像条刚睡醒的狗也行。",
+      "别怕出汗，汗比借口干净多了。", "你今天不练，明天就得用更多时间补。",
+      "你的沙发和你，迟早有一个要先塌。", "动一动吧，别让未来的自己给现在的你擦屁股。",
+      "别总说没时间，你连三分钟都舍不得。", "你不动，血压血糖可都盯着你呢。",
+      "站起来，伸个懒腰，别像块融化的年糕。", "你以为你是在省钱不办卡，其实是在攒医药费。",
+      "别装忙，你刚才明明在发呆。", "起来，别让手机比你的身体还累。",
+      "你不运动，皮肤都替你显得没精神。", "今天不迈一步，明天连镜子都不想照。",
+      "动一下吧，不然你的影子都比你有活力。", "你的身体，不是用来当盆栽的。",
+      "别等疼了才想起来动，那时候更不想动。", "站起来，走两步，别做一尊有呼吸的雕塑。",
+      "你不动，脂肪就会替你动，往腰上搬。", "你不是不喜欢运动，你是太喜欢躺着了。",
+      "别让“算了吧”变成你的口头禅。", "今天练五分钟，比发誓练五小时靠谱。",
+      "起来抖抖腿，别让血液循环都开始摸鱼。", "你不动，你的血管都在替你叹气。",
+      "别躺着看别人身材羡慕，起来动两下再说。", "你现在流的汗，是以后少流的泪。",
+      "再懒，连狗都比你爱出门。", "起来吧，别让床成为你的第二层皮肤。",
+      "你不动，连体重秤都不敢轻易惹你。", "别把“下次一定”挂嘴边，下次不会来的。",
+      "站起来活动活动，别让人以为你睡着了。", "你的身体在求救，你却只想再刷五分钟。",
+      "动一动，不然你连下楼都嫌累。", "别等体检报告来催你，才想起运动。",
+      "起来，做十个深蹲，证明你还有腿。", "你不是困，你是被懒惰吸住了。",
+      "再不动，你连呼吸都要别人帮你数了。", "你的肌肉在哭，你却还在刷短视频。",
+      "站起来，别让屁股记住椅子的温度。", "今天不动，明天就多一个偷懒的理由。",
+      "别怕累，你刷手机也刷不轻松。", "你不动，脂肪可不怕你。",
+      "起来走两步，顺便看看自己还有没有腰。", "别把懒当借口，把动当习惯试试。",
+      "你现在不动，以后就得动刀子。", "站起来，别让你的膝盖提前退休。",
+      "你不运动，连你妈都要替你担心。", "动一动吧，别把自己活成一只沙发土豆。",
+      "别等衣服报警了才想起来锻炼。", "起来，原地踏步半分钟，也算给身体个交代。",
+      "你不是没空，你是没把身体当回事。", "再躺，腰椎间盘都要突出表达了。",
+      "你的身体不是你租来的，别这么糟蹋。", "站起来，哪怕只是去接杯水，也比不动强。",
+      "别让“躺平”从心态变成体态。", "你不动，代谢也跟着躺平了。",
+      "起来动动，别让肌肉以为你放弃它了。", "你不是累，你是缺一场酣畅淋漓的出汗。",
+      "别再说明天，明天只会比今天更重。", "动一下，让脂肪知道谁才是主人。",
+      "你不动，裤衩都要勒出印子了。", "站起来，别让床和沙发轮流宠坏你。",
+      "别装睡，你的呼噜都吵到脂肪了。", "你再不动，连镜子都要开免打扰了。",
+      "起来走几步，别让人以为你在冬眠。", "你不动，身体就开始提前老化。",
+      "别把懒说得那么清新脱俗，就是不想动。", "今天站起来一次，明天就少懒一点。",
+      "你的心跳太闲了，给它加点工作量。", "动一动吧，别让医生成为最关心你身体的人。",
+      "你不练，别人练，差距就是这么来的。", "别等裤子穿不下才怀念现在的自己。",
+      "起来晃一晃，别让关节都生锈了。", "你不动，脂肪会以为这是邀请。",
+      "别怕动作难看，难看也比躺着强。", "站起来，让你的血液循环也知道你还活着。",
+      "你不是没精力，你是没启动。", "动一下，比在朋友圈发“我要健身”实际多了。",
+      "你不动，体重秤都替你尴尬。", "别总想着一口气练成，先站起来再说。",
+      "起来，哪怕原地蹦两下，也算你努力过。", "你不动，肌肉就开始离家出走。",
+      "别再瘫着，你的脊柱还想多陪你几年。", "动一动，让卡路里也见识下你的厉害。",
+      "你不是累，你是被手机吸干了。", "起来，做个扩胸，别让胸口闷着。",
+      "你再躺，连床都想申请调岗了。", "动一下，别让懒成为你唯一的特长。",
+      "你不动，明天的你会想穿越回来揍你。", "起来走两步，别让人以为你被点了穴。",
+      "别怕出汗，汗是脂肪在哭。", "你不动，健康就在偷偷扣分。",
+      "站起来，别让椅子成为你最好的朋友。", "你今天不想动，明天只会更不想。",
+      "动一动吧，别等老了才后悔没练。", "你不动，你的腰和脖子都在互相甩锅。",
+      "起来，哪怕只是原地转个圈。", "别把“没状态”当借口，状态是动出来的。",
+      "你不动，身体就默认你在关机。", "站起来，给自己两分钟，别那么抠。",
+      "你再懒，脂肪都要替你写自传了。", "动一动，让今天的自己比昨天强一点。",
+      "你不练，至少别躺着吃零食。", "起来，伸个手，踢个腿，也算运动。",
+      "别等有空才运动，你永远没空。", "你不动，心脏都在替你觉得无聊。",
+      "站起来，别让懒癌扩散到全身。", "今天动五分钟，明天少后悔五分钟。",
+      "你不动，脂肪就当你默认同意它留下了。", "起来吧，别让体重秤替你叹气。",
+      "动一下，哪怕只是站起来喝口水。", "你再躺，衣服都要集体罢工了。",
+      "别装淡定，你只是懒得动。", "站起来，别让肌肉以为你把它开除了。",
+      "你不动，时间可不会等你。", "动一动，让身体知道你不是摆设。",
+      "起来走两步，别让人以为你提前退休了。", "别怕累，躺着也会累，不如动一动。",
+      "你不动，未来的你会感谢现在的懒吗？", "站起来，晃两下，世界都清醒了。",
+      "你不动，连代谢都想辞职了。", "动一下，别把年轻浪费在椅子上。",
+      "起来，给你自己的身体一点面子。", "你再瘫，沙发都要长在你身上了。",
+      "别等发胖才想起来，那时候动更费劲。", "你不动，脂肪可一直很敬业。",
+      "站起来，做个深呼吸，也算开始。", "动一动吧，别让身体提前进入养老模式。",
+      "你不动，脊柱都在默默变形。", "起来，给自己一个不后悔的今天。"
+    ];
+
+    const actions = [
+      "原地踏步 60 秒", "站起来伸个懒腰", "扩胸运动 10 次", "靠墙站立 1 分钟",
+      "踮脚尖 20 次", "转动手腕脚踝各 10 圈", "左右转头各 10 次", "手臂画圈 15 次",
+      "原地深呼吸 10 次", "站起来接杯水走一圈", "耸耸肩放松 20 次", "原地慢走 2 分钟",
+      "做 5 个深蹲", "原地高抬腿 30 次", "站立侧弯每边 8 次", "原地蹦 15 下",
+      "墙壁俯卧撑 10 次", "提膝转体 20 次", "弓步拉伸左右各 5 次", "开合跳 20 次",
+      "坐姿抬腿 15 次", "站立后踢腿每边 10 次", "手臂大绕环 20 次", "原地小跑 90 秒",
+      "靠墙静蹲 30 秒", "平板支撑 20 秒", "臀桥 12 次", "站姿体前屈 10 次",
+      "原地跨步 20 次", "侧抬腿每边 10 次", "做 15 个深蹲", "标准俯卧撑 8 个",
+      "跪姿俯卧撑 12 个", "平板支撑 45 秒", "开合跳 50 次", "原地高抬腿 60 次",
+      "波比跳 5 个", "登山跑 30 秒", "靠墙静蹲 60 秒", "卷腹 15 次",
+      "俄罗斯转体 20 次", "交替弓步蹲 20 次", "深蹲跳 8 个", "原地冲刺 30 秒",
+      "俯身撑地交替摸肩 20 次", "单腿站立每边 30 秒", "侧平板支撑每边 20 秒", "后撤步箭步蹲每边 8 次",
+      "俯卧撑接转体 6 个", "连续高抬腿 60 秒"
+    ];
+
+    const captions = [
+      "请看这里哦～", "看我看我，别刷手机了！", "动作很简单，跟着动一下嘛",
+      "就这几下，别装没看见", "盯紧这里，动起来！", "嘿，眼神看过来～",
+      "别划走了，先做这个", "姿势不重要，动就完事", "看这儿，给你示范一下",
+      "来都来了，跟着做两下"
+    ];
+
+    const facts = [
+      { emoji: "🔥", text: "热身不是拉伸，是让身体热起来。" },
+      { emoji: "😵", text: "练完酸痛不等于练到位。" },
+      { emoji: "🍔", text: "局部减脂不存在，脂肪是全身一起减的。" },
+      { emoji: "🍚", text: "不吃饭不会瘦得更快，只会先掉肌肉。" },
+      { emoji: "💦", text: "出汗多不代表燃脂多，可能只是你穿多了。" },
+      { emoji: "🚶", text: "每天走 8000 步，比周末突击两小时更稳。" },
+      { emoji: "🏋️", text: "动作标准比重量大更重要，别为了面子伤腰。" },
+      { emoji: "😴", text: "睡眠不足会让食欲变好、训练变差。" },
+      { emoji: "🦵", text: "练腿不会让你变矮，只会让你站得更稳。" },
+      { emoji: "💪", text: "女生做力量训练不会轻易变金刚芭比。" },
+      { emoji: "🧘", text: "拉伸放在训练后更合适，训练前做动态热身。" },
+      { emoji: "🥩", text: "蛋白质不是吃越多越好，够了就行。" },
+      { emoji: "🩹", text: "肌肉是在休息时长的，不是在训练时长的。" },
+      { emoji: "🦴", text: "骨密度靠负重刺激，光喝牛奶不够。" },
+      { emoji: "🫀", text: "久坐一小时，起来走两分钟，比一直坐着强很多。" },
+      { emoji: "🫁", text: "大重量训练时憋气会让血压瞬间升高。" },
+      { emoji: "🧠", text: "运动能改善情绪，不是只有减肥这一个作用。" },
+      { emoji: "👟", text: "跑鞋不是越软越好，太软反而伤脚踝。" },
+      { emoji: "🦶", text: "扁平足也能跑步，但要选对支撑鞋。" },
+      { emoji: "🦵", text: "膝盖疼不一定怪深蹲，常见是动作变形。" },
+      { emoji: "💧", text: "脱水会直接降低力量表现，别等渴了才喝。" },
+      { emoji: "☕", text: "训练前适量咖啡因能提神，但别太晚喝影响睡眠。" },
+      { emoji: "🍌", text: "运动前吃根香蕉，比空腹硬撑更稳。" },
+      { emoji: "🥚", text: "鸡蛋是全蛋白，别只吃蛋白把蛋黄扔了。" },
+      { emoji: "🥛", text: "乳糖不耐也能练，换酸奶或乳清就行。" },
+      { emoji: "🧂", text: "出汗多要补电解质，只喝白水可能越喝越累。" },
+      { emoji: "🍺", text: "酒精会抑制肌肉恢复，练完别急着喝。" },
+      { emoji: "🚬", text: "抽烟会拖慢恢复，还影响心肺。" },
+      { emoji: "🧊", text: "冰敷不是越久越好，长时间冰敷反而影响恢复。" },
+      { emoji: "🩹", text: "拉伤后先别热敷，急性期先冷敷和休息。" },
+      { emoji: "🧘", text: "泡沫轴不是越疼越有效，疼到咬牙反而可能伤组织。" },
+      { emoji: "🧍", text: "站姿不对，练再多也会腰疼。" },
+      { emoji: "🪑", text: "椅子太高会让大腿后侧一直紧绷。" },
+      { emoji: "🖥️", text: "屏幕太低，脖子会替你的眼睛受累。" },
+      { emoji: "📱", text: "低头刷手机，颈椎压力会翻倍。" },
+      { emoji: "🛏️", text: "床太软不一定是好事，腰不好的更明显。" },
+      { emoji: "🦵", text: "跷二郎腿久了，骨盆会悄悄歪。" },
+      { emoji: "🫁", text: "呼吸浅会让核心更难发力。" },
+      { emoji: "🦶", text: "久坐脚踝僵硬，站起来容易崴。" },
+      { emoji: "🧠", text: "力量训练前先激活核心，比直接上重量安全。" },
+      { emoji: "😮", text: "憋气发力很常见，但高血压人群要避免。" },
+      { emoji: "🫀", text: "有氧不是越久越好，强度和时间要配合。" },
+      { emoji: "🏃", text: "跑步落地声音大，可能是步频太低。" },
+      { emoji: "🦵", text: "跑前动态热身，比静态拉伸更合适。" },
+      { emoji: "🦶", text: "跑步足底疼，不一定是鞋的问题，也可能是小腿太紧。" },
+      { emoji: "🧘", text: "髋太紧会连累腰，久坐的人特别明显。" },
+      { emoji: "🫁", text: "深呼吸能放松，但发力时要用核心稳定。" },
+      { emoji: "🍗", text: "减脂期也要吃够蛋白，不然掉的是肌肉。" },
+      { emoji: "🥬", text: "蔬菜不是只吃叶子，颜色多样更好。" },
+      { emoji: "🍞", text: "碳水不是敌人，训练前后更需要它。" },
+      { emoji: "🥜", text: "坚果健康但热量高，抓一把就够。" },
+      { emoji: "🥤", text: "无糖饮料不等于可以无限喝。" },
+      { emoji: "🍽️", text: "吃饭太快，饱腹感还没来就容易吃多。" },
+      { emoji: "😋", text: "饿着训练容易低血糖，尤其早上。" },
+      { emoji: "🕰️", text: "训练时间不重要，能坚持的时间才重要。" },
+      { emoji: "📅", text: "一周练三次比一天练三小时更容易坚持。" },
+      { emoji: "🔄", text: "动作做慢一点，比盲目加次数更有用。" },
+      { emoji: "🧱", text: "核心不是腹肌，是稳定身体的整圈肌肉。" },
+      { emoji: "🫃", text: "肚子大不一定是胖，也可能是体态和胀气。" },
+      { emoji: "🦴", text: "骨质疏松不是老年人才有，年轻久坐也会提前。" },
+      { emoji: "🦵", text: "大腿前侧太紧，会让膝盖压力变大。" },
+      { emoji: "🦶", text: "足弓塌陷会影响整条腿的力线。" },
+      { emoji: "🖐️", text: "手腕疼不一定是鼠标手，也可能是支撑姿势不对。" },
+      { emoji: "🦾", text: "握力差会影响训练，但不用专门练到死。" },
+      { emoji: "🫁", text: "喘不过气时先放慢，不是硬撑。" },
+      { emoji: "🥵", text: "夏天运动补水要少量多次，不是一次灌完。" },
+      { emoji: "🥶", text: "冬天热身要更久，冷肌肉更容易拉伤。" },
+      { emoji: "🌙", text: "熬夜后别硬上大重量，反应会变慢。" },
+      { emoji: "😤", text: "生气时运动能发泄，但别赌气上重量。" },
+      { emoji: "😌", text: "训练后慢走几分钟，比立刻坐下更舒服。" },
+      { emoji: "🛁", text: "练完马上泡热水澡不一定好，等汗落一落。" },
+      { emoji: "🩹", text: "老伤没养好就上强度，很容易反复。" },
+      { emoji: "🦵", text: "膝盖响不一定是病，疼和肿才要小心。" },
+      { emoji: "🦶", text: "脚踝不稳，深蹲和跑跳都会受影响。" },
+      { emoji: "🫀", text: "心率恢复速度，比单次强度更能反映体能。" },
+      { emoji: "📉", text: "体重不变不代表没瘦，围度和体脂更诚实。" },
+      { emoji: "📈", text: "刚开始练体重涨一点，可能是水分和糖原。" },
+      { emoji: "⚖️", text: "每天称体重容易焦虑，看周平均更靠谱。" },
+      { emoji: "🪞", text: "镜子比体重秤更会告诉你变化。" },
+      { emoji: "📏", text: "腰围比体重更能反映内脏脂肪风险。" },
+      { emoji: "🫃", text: "久坐会让髋屈肌变紧，站起来腰更酸。" },
+      { emoji: "🦵", text: "小腿紧不一定要狂拉，可能是走路姿势问题。" },
+      { emoji: "🦶", text: "鞋底磨偏，说明你走路受力不均。" },
+      { emoji: "🧍", text: "单腿站不稳，可能核心和臀中肌太弱。" },
+      { emoji: "🍑", text: "臀肌不会自己醒，久坐会让它变懒。" },
+      { emoji: "🦴", text: "脊柱需要活动，不是越直越好。" },
+      { emoji: "🫁", text: "胸式呼吸太浅，肩颈更容易紧。" },
+      { emoji: "😮‍💨", text: "叹气不是坏事，能帮身体放松。" },
+      { emoji: "🖐️", text: "手指麻木可能和腕管有关，别只当累。" },
+      { emoji: "🦵", text: "腿麻可能是坐太久压迫神经，起来走走。" },
+      { emoji: "🫀", text: "运动前测一下静息心率，能知道今天状态。" },
+      { emoji: "🧠", text: "注意力差的时候，做 5 分钟轻运动比硬撑强。" },
+      { emoji: "🛌", text: "睡前剧烈运动可能影响入睡，提前一点更好。" },
+      { emoji: "🌞", text: "白天晒点太阳，对睡眠和激素节律有帮助。" },
+      { emoji: "💡", text: "训练前把计划写下来，能少刷手机。" },
+      { emoji: "🎯", text: "目标太小不丢人，能开始才重要。" },
+      { emoji: "🔄", text: "动作变形时先减重量，别硬扛。" },
+      { emoji: "🧱", text: "核心稳了，四肢才有力。" },
+      { emoji: "🦵", text: "深蹲膝盖可以过脚尖，关键是控制。" },
+      { emoji: "🦶", text: "脚趾抓地能帮你站稳，不是玄学。" },
+      { emoji: "🖐️", text: "握太紧会累前臂，握稳就行。" },
+      { emoji: "😮‍💨", text: "发力呼气、还原吸气，别全程憋着。" },
+      { emoji: "🫁", text: "呼吸乱了，动作也会乱。" },
+      { emoji: "🧘", text: "拉伸拉到舒服的紧，不要拉到疼。" },
+      { emoji: "🦵", text: "左右力量不一样很正常，别硬追完全对称。" },
+      { emoji: "🩹", text: "疼和酸是两回事，疼就停。" },
+      { emoji: "🧊", text: "冰敷不是万能，急性期才有用。" },
+      { emoji: "🔥", text: "热身要让心率起来，不是摆两下胳膊。" },
+      { emoji: "🚶", text: "饭后散步比饭后立刻躺更舒服。" },
+      { emoji: "🪑", text: "久坐伤的不只是腰，还有代谢。" },
+      { emoji: "⏰", text: "设个起身提醒，比靠意志力靠谱。" },
+      { emoji: "💧", text: "水喝太少，训练表现会打折。" },
+      { emoji: "🧂", text: "大量出汗只补白水，容易头晕。" },
+      { emoji: "🍌", text: "香蕉不是唯一补钾食物，土豆也有。" },
+      { emoji: "🥛", text: "补钙也要配合负重和维生素 D。" },
+      { emoji: "☀️", text: "维生素 D 不足，骨骼和情绪都受影响。" },
+      { emoji: "🥩", text: "红肉不是毒药，适量吃没问题。" },
+      { emoji: "🐟", text: "鱼油有用，但不是吃了就能躺瘦。" },
+      { emoji: "🥗", text: "沙拉酱热量可能比菜还高。" },
+      { emoji: "🍹", text: "果汁不等于水果，纤维没了糖还在。" },
+      { emoji: "🥤", text: "运动饮料不是日常饮料，没出汗别乱喝。" },
+      { emoji: "🍚", text: "主食吃太少，训练容易没力气。" },
+      { emoji: "🥚", text: "蛋白质分到三餐吃，比一顿猛补更好。" },
+      { emoji: "🍗", text: "鸡胸肉不神，能吃够蛋白的肉都行。" },
+      { emoji: "🥦", text: "蔬菜吃不够，饱腹感也差。" },
+      { emoji: "🍽️", text: "盘子小一点，容易少吃一点。" },
+      { emoji: "😴", text: "睡够 7 小时，比多练一组更值。" },
+      { emoji: "🛌", text: "睡眠不足时别硬练大重量。" },
+      { emoji: "⌚", text: "手环步数只是参考，不是健康本身。" },
+      { emoji: "📱", text: "跟练视频好看，不代表适合你。" },
+      { emoji: "🪞", text: "对着镜子练，能少很多代偿。" },
+      { emoji: "📹", text: "拍侧面视频，比自我感觉准。" },
+      { emoji: "🧱", text: "动作质量永远排在次数前面。" },
+      { emoji: "🔄", text: "练完拉伸几分钟，第二天会舒服些。" },
+      { emoji: "🦵", text: "腿酸不一定是练到位，也可能是太久没动。" },
+      { emoji: "🫀", text: "有氧和力量不冲突，搭配更稳。" },
+      { emoji: "🏃", text: "跑步不是唯一有氧，快走也算。" },
+      { emoji: "🚴", text: "骑车坐垫太低，膝盖会不舒服。" },
+      { emoji: "🏊", text: "游泳对关节友好，但也要热身。" },
+      { emoji: "🧘", text: "瑜伽不是越柔韧越好，稳定也重要。" },
+      { emoji: "🦵", text: "拉伸大腿前侧，别弓腰代偿。" },
+      { emoji: "🖐️", text: "手腕支撑时手指张开，压力会小很多。" },
+      { emoji: "🦶", text: "脚底筋膜疼，早上第一步最明显。" },
+      { emoji: "🦵", text: "小腿拉伸要分直膝和屈膝，拉的不是同一块。" },
+      { emoji: "🫃", text: "收腹不是憋气，是轻轻收住。" },
+      { emoji: "🧍", text: "站直不是挺胸过度，是重心稳。" },
+      { emoji: "🪑", text: "坐着也能练踝泵，别让腿一直肿着。" },
+      { emoji: "🖥️", text: "每 45 分钟起身一次，比周末补练有用。" },
+      { emoji: "👀", text: "眼睛累时看看远处，比闭眼硬撑好。" },
+      { emoji: "🖐️", text: "鼠标手预防靠休息，不是靠忍。" },
+      { emoji: "🫁", text: "肩颈紧时先慢呼吸，再拉伸。" },
+      { emoji: "🧘", text: "拉伸不是越久越好，每个动作 20-30 秒就够。" },
+      { emoji: "🩹", text: "急性扭伤别揉，先休息和冰敷。" },
+      { emoji: "🧊", text: "冰敷每次 10-15 分钟就够，别冻伤。" },
+      { emoji: "🔥", text: "热敷适合慢性僵硬，不适合刚扭伤。" },
+      { emoji: "🦵", text: "膝盖不舒服，先看鞋和步态。" },
+      { emoji: "🦶", text: "足底疼不一定是骨刺，别自己吓自己。" },
+      { emoji: "🫀", text: "胸闷心慌时立刻停练，别硬撑。" },
+      { emoji: "😵", text: "头晕不是意志力问题，是身体在报警。" },
+      { emoji: "💧", text: "尿液太黄，说明水可能喝少了。" },
+      { emoji: "😴", text: "白天困到不行，先补觉再谈训练。" },
+      { emoji: "🍽️", text: "练完不吃，恢复会更慢。" },
+      { emoji: "🥛", text: "练后补蛋白和碳水，比只喝蛋白粉更稳。" },
+      { emoji: "🕰️", text: "练后半小时不是死线，几小时内吃都行。" },
+      { emoji: "🍗", text: "蛋白质不是只靠粉，食物也能吃够。" },
+      { emoji: "🧂", text: "盐不是越少越好，出汗多要补。" },
+      { emoji: "🥬", text: "膳食纤维吃太少，容易便秘和胀气。" },
+      { emoji: "🍺", text: "酒精让睡眠变浅，恢复也会打折。" },
+      { emoji: "🚬", text: "抽烟影响血氧，训练更容易喘。" },
+      { emoji: "🧠", text: "运动后学习效率可能更高，别急着躺。" },
+      { emoji: "📅", text: "休息日也是训练计划的一部分。" },
+      { emoji: "🔄", text: "连续练同一肌群，恢复会跟不上。" },
+      { emoji: "🦵", text: "练腿后第二天走楼梯酸，很正常。" },
+      { emoji: "😮", text: "肌肉抽筋可能是累了、缺电解质或太冷。" },
+      { emoji: "🧘", text: "抽筋时轻拉伸，别硬掰。" },
+      { emoji: "🩹", text: "拉伤后别立刻热敷和按摩。" },
+      { emoji: "🫀", text: "有慢性病开始运动前，先问医生。" },
+      { emoji: "👟", text: "鞋子旧了缓震变差，该换就换。" },
+      { emoji: "🧦", text: "袜子太紧也会影响脚部循环。" },
+      { emoji: "🖐️", text: "手套不是必需品，但能防磨。" },
+      { emoji: "🧱", text: "核心训练不是只做卷腹。" },
+      { emoji: "🦵", text: "臀桥做对了是臀发力，不是腰发力。" },
+      { emoji: "🖐️", text: "平板支撑塌腰等于白做。" },
+      { emoji: "🫁", text: "平板支撑时正常呼吸，别憋着。" },
+      { emoji: "🧘", text: "死虫式比卷腹更温和，适合新手。" },
+      { emoji: "🦵", text: "深蹲膝盖内扣，先练臀中肌。" },
+      { emoji: "🦶", text: "深蹲脚跟离地，可能是踝太紧。" },
+      { emoji: "🖐️", text: "俯卧撑手肘别完全外展成 T 字。" },
+      { emoji: "🧱", text: "引体向上拉不起来，先练悬垂和划船。" },
+      { emoji: "🦵", text: "硬拉弓背，先减重量学髋铰链。" },
+      { emoji: "🫀", text: "训练时能说短句，强度大概中等。" },
+      { emoji: "😮‍💨", text: "喘到说不出话，说明强度太高了。" },
+      { emoji: "🔄", text: "组间休息不是越短越好。" },
+      { emoji: "📈", text: "进步不是天天加重量，动作更稳也是进步。" },
+      { emoji: "📉", text: "状态差时降一点强度，不丢人。" },
+      { emoji: "🧠", text: "训练前别想太多，先做第一组。" },
+      { emoji: "🎯", text: "今天只完成 5 分钟，也算赢。" },
+      { emoji: "🪑", text: "久坐后先站起来走，再拉伸。" },
+      { emoji: "🦵", text: "工位拉伸不用追求标准，舒服就行。" },
+      { emoji: "🖐️", text: "手腕绕环别太快，慢一点更安全。" },
+      { emoji: "🧘", text: "转头别猛甩，慢慢来。" },
+      { emoji: "🫁", text: "扩胸时别耸肩，肩膀放松。" },
+      { emoji: "🦶", text: "踮脚能激活小腿，也能促进回流。" },
+      { emoji: "🧍", text: "靠墙站能帮你找到身体中线。" },
+      { emoji: "😌", text: "深呼吸 10 次，比刷手机更能回神。" },
+      { emoji: "🚶", text: "接水、上厕所都算活动，别嫌少。" },
+      { emoji: "⏰", text: "定个闹钟，每小时起来两分钟。" },
+      { emoji: "🪟", text: "开窗透气，脑子会清醒一点。" },
+      { emoji: "💡", text: "光线太暗，人更容易犯困。" },
+      { emoji: "🪑", text: "坐姿别瘫，腰后垫个小靠垫。" },
+      { emoji: "🖥️", text: "屏幕顶部和眼睛差不多高。" },
+      { emoji: "📱", text: "手机举高一点，脖子少受罪。" },
+      { emoji: "🦵", text: "坐着也能做踝泵，防腿肿。" },
+      { emoji: "🖐️", text: "手指张开握拳，能缓解僵硬。" },
+      { emoji: "🧘", text: "肩胛骨往后收一收，胸口会打开。" },
+      { emoji: "🫁", text: "叹气式呼吸能帮肩颈放松。" }
+    ];
+
+    const stretchData = [
+      { name: "收下巴", part: "脖子", muscle: "颈深屈肌", difficulty: "简单", time: "30秒", how: "坐直平视，下巴水平后收，保持5秒放松，重复6次。", note: "别低头，不要耸肩。" },
+      { name: "左右慢转头", part: "脖子", muscle: "胸锁乳突肌", difficulty: "简单", time: "30秒", how: "缓慢向左转停5秒，回正，再向右，各4次。", note: "不要猛甩，头晕就停。" },
+      { name: "侧头拉伸", part: "脖子", muscle: "上斜方肌", difficulty: "简单", time: "30秒", how: "一手轻放头侧，缓慢侧屈，保持15秒换边。", note: "手只是引导，不要用力压。" },
+      { name: "低头拉伸", part: "脖子", muscle: "颈后伸肌群", difficulty: "简单", time: "25秒", how: "下巴微收，缓慢低头看胸口，保持15秒，做2次。", note: "别弓背，慢一点。" },
+      { name: "坐姿收下巴", part: "脖子", muscle: "颈长肌", difficulty: "简单", time: "30秒", how: "坐直，下巴往后缩再放松，重复8次。", note: "幅度小而慢。" },
+      { name: "肩颈绕肩", part: "脖子", muscle: "肩胛提肌", difficulty: "简单", time: "30秒", how: "双肩向后绕8圈，再向前8圈。", note: "动作慢，别耸肩。" },
+      { name: "抗阻收下巴", part: "脖子", muscle: "颈长肌", difficulty: "中等", time: "40秒", how: "手指轻抵下巴，下巴后缩并轻抗阻，保持6秒，做8次。", note: "力度轻，别憋气。" },
+      { name: "斜角后缩", part: "脖子", muscle: "颈深屈肌", difficulty: "中等", time: "40秒", how: "下巴向斜后方45度收，保持5秒，左右交替各5次。", note: "保持平视，不要歪头。" },
+      { name: "等长侧屈", part: "脖子", muscle: "胸锁乳突肌", difficulty: "中等", time: "40秒", how: "手掌抵头侧，头轻抗阻保持5秒，每边6次。", note: "手和头力量对抗但不移动。" },
+      { name: "靠墙收下巴", part: "脖子", muscle: "颈深屈肌", difficulty: "中等", time: "45秒", how: "后脑贴墙，下巴后收保持5秒，做8次。", note: "别仰头，腰贴墙。" },
+
+      { name: "肩胛后收", part: "肩", muscle: "菱形肌", difficulty: "简单", time: "30秒", how: "肩胛骨往中间夹，保持5秒放松，重复8次。", note: "不要耸肩。" },
+      { name: "开门扩胸", part: "肩", muscle: "胸小肌", difficulty: "简单", time: "40秒", how: "双手扶门框身体轻前倾，保持20秒，做2组。", note: "别塌腰。" },
+      { name: "手臂后伸", part: "肩", muscle: "肩前束", difficulty: "简单", time: "30秒", how: "双手身后交握，缓慢向后上方抬，保持15秒，做2次。", note: "肩膀别耸。" },
+      { name: "招财猫", part: "肩", muscle: "肩袖肌群", difficulty: "简单", time: "30秒", how: "肘弯90度，缓慢上下转前臂8次。", note: "肩膀下沉。" },
+      { name: "墙面滑臂", part: "肩", muscle: "下斜方肌", difficulty: "简单", time: "35秒", how: "背靠墙手臂贴墙上滑下拉，做8次。", note: "腰别离墙。" },
+      { name: "绕肩放松", part: "肩", muscle: "三角肌", difficulty: "简单", time: "30秒", how: "双臂自然下垂，向后大绕环8次。", note: "速度慢。" },
+      { name: "外旋抗阻", part: "肩", muscle: "冈下肌", difficulty: "中等", time: "45秒", how: "肘贴身体弯90度，手向外旋轻抗阻5秒，每边8次。", note: "肘别离开身体。" },
+      { name: "内旋抗阻", part: "肩", muscle: "肩胛下肌", difficulty: "中等", time: "45秒", how: "肘贴身体弯90度，手向内旋轻抗阻5秒，每边8次。", note: "动作慢，不借力。" },
+      { name: "YTW伸展", part: "肩", muscle: "中下斜方肌", difficulty: "中等", time: "50秒", how: "身体前倾，手臂依次摆Y、T、W姿势，每个保持5秒。", note: "拇指朝上，别耸肩。" },
+      { name: "弹力带外拉", part: "肩", muscle: "三角肌后束", difficulty: "中等", time: "45秒", how: "双手拉弹力带向两侧展开，保持5秒，做10次。", note: "没弹力带可用毛巾替代。" },
+
+      { name: "坐姿转体", part: "腰", muscle: "胸椎旋转肌", difficulty: "简单", time: "35秒", how: "双手抱胸，缓慢左右转上身各4次，停5秒。", note: "转胸椎，不甩腰。" },
+      { name: "站姿侧弯", part: "腰", muscle: "腰方肌", difficulty: "简单", time: "30秒", how: "一手叉腰，一手举高侧弯，每边15秒。", note: "骨盆别歪。" },
+      { name: "猫牛式", part: "腰", muscle: "竖脊肌", difficulty: "简单", time: "40秒", how: "弓背到塌腰配合呼吸，做8次。", note: "动作慢。" },
+      { name: "髋屈肌拉伸", part: "腰", muscle: "髂腰肌", difficulty: "简单", time: "40秒", how: "弓步站姿，后腿微屈身体前移，每边20秒。", note: "别塌腰。" },
+      { name: "臀桥", part: "腰", muscle: "臀大肌", difficulty: "简单", time: "40秒", how: "仰卧屈膝抬臀，保持5秒，做10次。", note: "屁股发力。" },
+      { name: "体前屈", part: "腰", muscle: "腘绳肌", difficulty: "简单", time: "30秒", how: "站姿缓慢前屈下探，保持15秒。", note: "膝盖可微屈。" },
+      { name: "死虫式", part: "腰", muscle: "腹横肌", difficulty: "中等", time: "50秒", how: "仰卧手脚抬起，对侧缓慢下放交替10次。", note: "腰贴地。" },
+      { name: "鸟狗式", part: "腰", muscle: "多裂肌", difficulty: "中等", time: "50秒", how: "四点跪姿，对侧手脚伸直保持5秒，交替10次。", note: "骨盆稳定。" },
+      { name: "侧平板支撑", part: "腰", muscle: "腹斜肌", difficulty: "中等", time: "40秒", how: "侧卧用前臂撑起身体，每边保持20秒。", note: "身体成直线。" },
+      { name: "坐姿骨盆后倾", part: "腰", muscle: "腹直肌", difficulty: "中等", time: "40秒", how: "坐直，骨盆缓慢后倾再回正，做10次。", note: "动作小，用核心。" },
+
+      { name: "手腕下压", part: "手腕", muscle: "前臂屈肌", difficulty: "简单", time: "30秒", how: "一手伸直，另一手下压手指，保持15秒换边。", note: "力度轻。" },
+      { name: "手腕上扳", part: "手腕", muscle: "前臂伸肌", difficulty: "简单", time: "30秒", how: "一手伸直，另一手下压手背，保持15秒换边。", note: "别硬掰。" },
+      { name: "手腕绕环", part: "手腕", muscle: "腕关节", difficulty: "简单", time: "25秒", how: "十指交叉顺逆时针各绕10圈。", note: "绕慢点。" },
+      { name: "握拳张开", part: "手腕", muscle: "手内在肌", difficulty: "简单", time: "25秒", how: "张手再缓慢握拳，重复15次。", note: "手腕保持中立。" },
+      { name: "拇指对指", part: "手腕", muscle: "鱼际肌", difficulty: "简单", time: "25秒", how: "拇指依次碰其他指尖，重复3轮。", note: "别耸肩。" },
+      { name: "手指开合", part: "手腕", muscle: "骨间肌", difficulty: "简单", time: "25秒", how: "五指用力张开再并拢，重复15次。", note: "慢速。" },
+      { name: "腕部等长抗阻", part: "手腕", muscle: "腕稳定肌", difficulty: "中等", time: "40秒", how: "手掌轻抵桌面，腕保持中立轻抗阻5秒，做8次。", note: "别压疼。" },
+      { name: "反向弯举等长", part: "手腕", muscle: "桡侧腕伸肌", difficulty: "中等", time: "40秒", how: "手掌向下轻握拳，另一手在拳背上加轻阻力保持5秒，每边6次。", note: "手腕不弯。" },
+      { name: "腕屈抗阻", part: "手腕", muscle: "尺侧腕屈肌", difficulty: "中等", time: "40秒", how: "掌心向上，另一手在掌心加阻力，保持5秒，每边6次。", note: "前臂贴桌。" },
+      { name: "旋转前臂抗阻", part: "手腕", muscle: "旋前圆肌", difficulty: "中等", time: "45秒", how: "肘弯90贴身体，手握拳并轻抗阻旋转前臂，每边8次。", note: "肘不动。" }
+    ];
+
+    const teaseLines = [
+      "连续三天了，你这坚持有点让人刮目相看。",
+      "三天都打卡了，继续保持，别让我看笑话。",
+      "哟，连续三天，看来这次是认真的。",
+      "三天了，手感已经有点热了，稳着来。",
+      "连续三天，你比昨天的自己更靠谱了一点。",
+      "可以啊，三天都没断，给你点个赞。",
+      "三天打卡达成，第四天在向你招手。",
+      "你这三天的节奏不错，别急着加速，稳住。",
+      "连续三天，进步不一定大，但态度很到位。",
+      "哟，三天了，身体开始习惯你的认真了。",
+      "连续三天，说明你不是一时兴起。",
+      "三天都坚持了，接下来就是顺水推舟。",
+      "可以，连续三天，今天的你有点小帅/小美。",
+      "三天了，别小看自己，这可是实打实的坚持。",
+      "连续三天，脂肪可能还没走，但习惯开始扎根了。",
+      "哟，三天没找借口，难得，继续保持。",
+      "三天打卡，给你一个“稳”字。",
+      "连续三天，状态在慢慢攒，别停。",
+      "可以啊，三天都在场，这就是态度。",
+      "三天了，身体正在偷偷感谢你。",
+      "连续三天，比昨天多了一点点自律。",
+      "哟，三天都不掉线，有点东西。",
+      "三天打卡，别求猛，求不断。",
+      "连续三天，你已经开始赢过大多数人了。",
+      "三天了，给自己一个继续的理由。",
+      "可以，连续三天，节奏刚刚好。",
+      "三天打卡，今天的坚持会变成明天的轻松。",
+      "连续三天，不用完美，完成就很棒。",
+      "哟，三天了，习惯这东西开始找你了。",
+      "三天都在，说明你是真的想变好。",
+      "连续三天，保持这个频率，别卷，稳住。",
+      "三天打卡，夸你一句：靠谱。",
+      "可以啊，连续三天，这波不亏。",
+      "三天了，今天别松劲，明天更顺。",
+      "连续三天，你的认真已经写在打卡里了。",
+      "哟，三天都没忘，记性不错，继续。",
+      "三天打卡，慢慢来，比什么都强。",
+      "连续三天，你已经把“开始”变成“进行中”了。",
+      "可以，三天了，给自己一个肯定。",
+      "三天都在，今天的你值得被鼓励。",
+      "连续三天，别小看这三天，很多人卡在第一天。",
+      "哟，三天了，继续保持这个不紧不慢的劲儿。",
+      "三天打卡，稳定比爆发更有用。",
+      "连续三天，身体会慢慢记住这个节奏。",
+      "可以啊，三天没断，给你鼓个掌。",
+      "三天了，今天也稳稳拿下。",
+      "连续三天，你已经在路上，别急着看终点。",
+      "哟，三天了，这坚持挺像回事。",
+      "三天打卡，夸归夸，明天继续。",
+      "连续三天，很棒，保持住，别飘。"
+    ];
+
+    const emojis = [
+      "💪", "🔥", "🎉", "✨", "👏", "😄", "🥳", "🌟",
+      "🍀", "🌱", "💧", "⚡", "🏃", "🧘", "👍", "🙌",
+      "😎", "🤩", "💚", "🌞", "🚀", "🥇", "🎈", "🫶"
+    ];
+
+    const lazyBtn = document.getElementById("lazyBtn");
+    const lazyResult = document.getElementById("lazyResult");
+    const lazyPersuade = document.getElementById("lazyPersuade");
+    const lazyAction = document.getElementById("lazyAction");
+    const demoCaption = document.getElementById("demoCaption");
+    const demoStage = document.getElementById("demoStage");
+
+    const factEmoji = document.getElementById("factEmoji");
+    const factText = document.getElementById("factText");
+    const factBtn = document.getElementById("factBtn");
+
+    const stretchFilters = document.getElementById("stretchFilters");
+    const stretchContainer = document.getElementById("stretchContainer");
+    const floatLimitTip = document.getElementById("floatLimitTip");
+
+    const checkinCount = document.getElementById("checkinCount");
+    const checkinBtn = document.getElementById("checkinBtn");
+    const checkinMsg = document.getElementById("checkinMsg");
+    const checkinGrid = document.getElementById("checkinGrid");
+    const emojiLayer = document.getElementById("emojiLayer");
+
+    const recentActions = [];
+    const NO_REPEAT_COUNT = 5;
+    let lastPersuadeIndex = -1;
+    let lastCaptionIndex = -1;
+    let lastFactIndex = -1;
+    let currentPart = "全部";
+    let floatCards = [];
+    const MAX_FLOAT_CARDS = 4;
+
+    function getAnimClass(action) {
+      if (action.indexOf("踏步") !== -1 || action.indexOf("高抬腿") !== -1) return "anim-march";
+      if (action.indexOf("伸懒腰") !== -1) return "anim-stretch";
+      if (action.indexOf("扩胸") !== -1) return "anim-chest";
+      if (action.indexOf("靠墙站立") !== -1) return "anim-wall";
+      if (action.indexOf("踮脚") !== -1) return "anim-tiptoe";
+      if (action.indexOf("手腕") !== -1 || action.indexOf("画圈") !== -1 || action.indexOf("绕环") !== -1) return "anim-circles";
+      if (action.indexOf("转头") !== -1) return "anim-headturn";
+      if (action.indexOf("深呼吸") !== -1) return "anim-breathe";
+      if (action.indexOf("接杯水") !== -1 || action.indexOf("慢走") !== -1) return "anim-walk";
+      if (action.indexOf("耸肩") !== -1) return "anim-shrug";
+      if (action.indexOf("深蹲") !== -1 && action.indexOf("跳") === -1) return "anim-squat";
+      if (action.indexOf("侧弯") !== -1) return "anim-sidebend";
+      if (action.indexOf("原地蹦") !== -1 || action.indexOf("深蹲跳") !== -1) return "anim-jump";
+      if (action.indexOf("墙壁俯卧撑") !== -1) return "anim-wallpush";
+      if (action.indexOf("提膝转体") !== -1) return "anim-kneetwist";
+      if (action.indexOf("弓步拉伸") !== -1) return "anim-lunge";
+      if (action.indexOf("开合跳") !== -1) return "anim-jack";
+      if (action.indexOf("坐姿抬腿") !== -1 || action.indexOf("高抬腿") !== -1) return "anim-leglift";
+      if (action.indexOf("后踢腿") !== -1) return "anim-kickback";
+      if (action.indexOf("静蹲") !== -1) return "anim-wallsit";
+      if (action.indexOf("平板支撑") !== -1) return "anim-plank";
+      if (action.indexOf("臀桥") !== -1) return "anim-bridge";
+      if (action.indexOf("体前屈") !== -1) return "anim-bend";
+      if (action.indexOf("侧抬腿") !== -1) return "anim-sidelift";
+      if (action.indexOf("标准俯卧撑") !== -1 || action.indexOf("跪姿俯卧撑") !== -1) return "anim-pushup";
+      if (action.indexOf("波比跳") !== -1) return "anim-burpee";
+      if (action.indexOf("登山跑") !== -1) return "anim-mountain";
+      if (action.indexOf("卷腹") !== -1) return "anim-crunch";
+      if (action.indexOf("俄罗斯转体") !== -1) return "anim-twist";
+      if (action.indexOf("交替弓步蹲") !== -1) return "anim-lunge2";
+      if (action.indexOf("冲刺") !== -1 || action.indexOf("小跑") !== -1) return "anim-sprint";
+      if (action.indexOf("摸肩") !== -1) return "anim-shoulder";
+      if (action.indexOf("单腿站立") !== -1) return "anim-singleleg";
+      if (action.indexOf("侧平板") !== -1) return "anim-sideplank";
+      if (action.indexOf("后撤步") !== -1) return "anim-backlunge";
+      if (action.indexOf("俯卧撑接转体") !== -1) return "anim-pushup-twist";
+      return "anim-march";
+    }
+
+    function getRandomAction() {
+      const available = actions.filter(function (item) {
+        return recentActions.indexOf(item) === -1;
+      });
+      const pool = available.length > 0 ? available : actions;
+      const action = pool[Math.floor(Math.random() * pool.length)];
+      recentActions.push(action);
+      if (recentActions.length > NO_REPEAT_COUNT) recentActions.shift();
+      return action;
+    }
+
+    lazyBtn.addEventListener("click", function () {
+      let randomP = Math.floor(Math.random() * persuades.length);
+      while (randomP === lastPersuadeIndex) randomP = Math.floor(Math.random() * persuades.length);
+      lastPersuadeIndex = randomP;
+
+      let randomC = Math.floor(Math.random() * captions.length);
+      while (randomC === lastCaptionIndex) randomC = Math.floor(Math.random() * captions.length);
+      lastCaptionIndex = randomC;
+
+      const actionText = getRandomAction();
+      lazyPersuade.textContent = persuades[randomP];
+      lazyAction.textContent = actionText;
+      demoCaption.textContent = captions[randomC];
+
+      const animClass = getAnimClass(actionText);
+      demoStage.className = "demo-stage " + animClass;
+
+      lazyResult.classList.add("show");
+    });
+
+    factBtn.addEventListener("click", function () {
+      let randomF = Math.floor(Math.random() * facts.length);
+      while (randomF === lastFactIndex) randomF = Math.floor(Math.random() * facts.length);
+      lastFactIndex = randomF;
+      factEmoji.textContent = facts[randomF].emoji;
+      factText.textContent = facts[randomF].text;
+    });
+
+    function showFloatTip(msg) {
+      floatLimitTip.textContent = msg;
+      floatLimitTip.classList.add("show");
+      clearTimeout(floatLimitTip._timer);
+      floatLimitTip._timer = setTimeout(function () {
+        floatLimitTip.classList.remove("show");
+      }, 1600);
+    }
+
+    function makeDraggable(card, handle) {
+      let isDragging = false;
+      let startX = 0, startY = 0, initLeft = 0, initTop = 0;
+
+      handle.addEventListener("mousedown", function (e) {
+        isDragging = true;
+        startX = e.clientX;
+        startY = e.clientY;
+        const rect = card.getBoundingClientRect();
+        initLeft = rect.left;
+        initTop = rect.top;
+        card.style.left = initLeft + "px";
+        card.style.top = initTop + "px";
+        card.style.transform = "none";
+        e.preventDefault();
+      });
+
+      document.addEventListener("mousemove", function (e) {
+        if (!isDragging) return;
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+        card.style.left = Math.max(0, initLeft + dx) + "px";
+        card.style.top = Math.max(0, initTop + dy) + "px";
+      });
+
+      document.addEventListener("mouseup", function () {
+        isDragging = false;
+      });
+
+      handle.addEventListener("touchstart", function (e) {
+        const touch = e.touches[0];
+        isDragging = true;
+        startX = touch.clientX;
+        startY = touch.clientY;
+        const rect = card.getBoundingClientRect();
+        initLeft = rect.left;
+        initTop = rect.top;
+        card.style.left = initLeft + "px";
+        card.style.top = initTop + "px";
+        card.style.transform = "none";
+      }, { passive: true });
+
+      document.addEventListener("touchmove", function (e) {
+        if (!isDragging) return;
+        const touch = e.touches[0];
+        const dx = touch.clientX - startX;
+        const dy = touch.clientY - startY;
+        card.style.left = Math.max(0, initLeft + dx) + "px";
+        card.style.top = Math.max(0, initTop + dy) + "px";
+      }, { passive: true });
+
+      document.addEventListener("touchend", function () {
+        isDragging = false;
+      });
+    }
+
+    function openFloatCard(item) {
+      const existing = floatCards.find(function (c) { return c.dataset.name === item.name; });
+      if (existing) closeFloatCard(existing);
+
+      if (floatCards.length >= MAX_FLOAT_CARDS) {
+        showFloatTip("最多同时打开 4 张卡片哦，先关掉一张吧");
+        return;
+      }
+
+      const card = document.createElement("div");
+      card.className = "float-card";
+      card.dataset.name = item.name;
+
+      const offset = floatCards.length * 30;
+      const left = Math.max(20, window.innerWidth / 2 - 140 + offset);
+      const top = Math.max(20, window.innerHeight / 2 - 140 + offset);
+      card.style.left = left + "px";
+      card.style.top = top + "px";
+
+      const searchUrl = "https://search.bilibili.com/all?keyword=" + encodeURIComponent("工位拉伸 " + item.name + " 教学");
+
+      card.innerHTML =
+        '<div class="float-card-header">' +
+          '<span>' + item.name + '</span>' +
+          '<button class="float-card-close" title="关闭">×</button>' +
+        '</div>' +
+        '<div class="float-card-body">' +
+          '<div class="float-card-meta">' +
+            '<span>' + item.part + '</span>' +
+            '<span>' + item.muscle + '</span>' +
+            '<span>' + item.difficulty + '</span>' +
+            '<span>' + item.time + '</span>' +
+          '</div>' +
+          '<p><strong>做法：</strong>' + item.how + '</p>' +
+          '<p><strong>注意：</strong>' + item.note + '</p>' +
+          '<a class="stretch-link" href="' + searchUrl + '" target="_blank" rel="noopener noreferrer">看视频示范</a>' +
+        '</div>';
+
+      document.body.appendChild(card);
+      floatCards.push(card);
+
+      card.querySelector(".float-card-close").addEventListener("click", function () {
+        closeFloatCard(card);
+      });
+
+      makeDraggable(card, card.querySelector(".float-card-header"));
+    }
+
+    function closeFloatCard(card) {
+      const index = floatCards.indexOf(card);
+      if (index > -1) floatCards.splice(index, 1);
+      card.remove();
+    }
+
+    function renderStretchCards() {
+      stretchContainer.innerHTML = "";
+
+      const parts = currentPart === "全部"
+        ? ["脖子", "肩", "腰", "手腕"]
+        : [currentPart];
+
+      parts.forEach(function (part) {
+        const group = document.createElement("div");
+        group.className = "stretch-part-group";
+
+        const title = document.createElement("div");
+        title.className = "stretch-part-title";
+        title.textContent = part;
+        group.appendChild(title);
+
+        const grid = document.createElement("div");
+        grid.className = "stretch-grid";
+
+        const list = stretchData.filter(function (item) { return item.part === part; });
+        list.forEach(function (item) {
+          const card = document.createElement("div");
+          card.className = "stretch-card";
+
+          const diffClass = item.difficulty === "中等" ? "stretch-difficulty medium" : "stretch-difficulty";
+
+          card.innerHTML =
+            '<div class="stretch-header">' +
+              '<span class="stretch-name">' + item.name + '</span>' +
+              '<span class="stretch-time">' + item.time + '</span>' +
+            '</div>' +
+            '<div class="stretch-tags">' +
+              '<span class="stretch-muscle">' + item.muscle + '</span>' +
+              '<span class="' + diffClass + '">' + item.difficulty + '</span>' +
+            '</div>' +
+            '<div class="stretch-hint">点击弹出浮窗，可拖动</div>';
+
+          card.addEventListener("click", function () {
+            openFloatCard(item);
+          });
+
+          grid.appendChild(card);
+        });
+
+        group.appendChild(grid);
+        stretchContainer.appendChild(group);
+      });
+    }
+
+    stretchFilters.addEventListener("click", function (e) {
+      const btn = e.target.closest(".filter-btn");
+      if (!btn) return;
+      currentPart = btn.getAttribute("data-part");
+
+      const allBtns = stretchFilters.querySelectorAll(".filter-btn");
+      allBtns.forEach(function (b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+
+      renderStretchCards();
+    });
+
+    const CHECKIN_KEY = "weidong_checkin_v3";
+    let checkinState = {
+      days: new Array(30).fill(false),
+      lastDate: "",
+      streak: 0,
+      nextDayIndex: 0
+    };
+
+    let recentTease = [];
+    const TEASE_NO_REPEAT = 10;
+    let lastEmojiIndex = -1;
+
+    function todayStr() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return y + "-" + m + "-" + day;
+    }
+
+    function loadCheckin() {
+      try {
+        const saved = localStorage.getItem(CHECKIN_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && Array.isArray(parsed.days) && parsed.days.length === 30) {
+            checkinState = {
+              days: parsed.days,
+              lastDate: parsed.lastDate || "",
+              streak: parsed.streak || 0,
+              nextDayIndex: parsed.nextDayIndex || 0
+            };
+          }
+        }
+      } catch (e) {}
+    }
+
+    function saveCheckin() {
+      localStorage.setItem(CHECKIN_KEY, JSON.stringify(checkinState));
+    }
+
+    function updateCheckinUI() {
+      const lit = checkinState.days.filter(Boolean).length;
+      checkinCount.textContent = "已点亮 " + lit + " / 30";
+
+      checkinGrid.innerHTML = "";
+      for (let i = 0; i < 30; i++) {
+        const cell = document.createElement("div");
+        cell.className = "checkin-cell" + (checkinState.days[i] ? " lit" : "");
+        cell.textContent = i + 1;
+        checkinGrid.appendChild(cell);
+      }
+    }
+
+    function getTeaseLine() {
+      const available = teaseLines.filter(function (line) {
+        return recentTease.indexOf(line) === -1;
+      });
+      const pool = available.length > 0 ? available : teaseLines;
+      const line = pool[Math.floor(Math.random() * pool.length)];
+      recentTease.push(line);
+      if (recentTease.length > TEASE_NO_REPEAT) recentTease.shift();
+      return line;
+    }
+
+    function getRandomEmoji() {
+      let idx = Math.floor(Math.random() * emojis.length);
+      while (emojis.length > 1 && idx === lastEmojiIndex) {
+        idx = Math.floor(Math.random() * emojis.length);
+      }
+      lastEmojiIndex = idx;
+      return emojis[idx];
+    }
+
+    const MAX_FALLING = 18;
+    function spawnFallingEmoji() {
+      if (emojiLayer.childElementCount >= MAX_FALLING) return;
+
+      const el = document.createElement("div");
+      el.className = "falling-emoji";
+      el.textContent = getRandomEmoji();
+
+      const startX = Math.random() * (window.innerWidth - 40) + 10;
+      const driftX = (Math.random() - 0.5) * 180;
+      const rot = (Math.random() - 0.5) * 80;
+      const duration = 2.6 + Math.random() * 2.2;
+
+      el.style.left = startX + "px";
+      el.style.setProperty("--drift-x", driftX + "px");
+      el.style.setProperty("--rot", rot + "deg");
+      el.style.animationDuration = duration + "s";
+
+      emojiLayer.appendChild(el);
+
+      setTimeout(function () {
+        if (el.parentNode) el.parentNode.removeChild(el);
+      }, duration * 1000 + 200);
+    }
+
+    function handleCheckinClick() {
+      const today = todayStr();
+      const already = checkinState.lastDate === today;
+
+      spawnFallingEmoji();
+
+      if (already) {
+        const tip = checkinState.streak >= 3
+          ? "今天已经点过啦，休息一下，明天继续。"
+          : "今天已经打过卡了，明天再来，别贪心。";
+        checkinMsg.innerHTML = tip;
+        return;
+      }
+
+      let newStreak = 1;
+      if (checkinState.lastDate) {
+        const last = new Date(checkinState.lastDate + "T00:00:00");
+        const now = new Date(today + "T00:00:00");
+        const diffDays = Math.round((now - last) / (1000 * 60 * 60 * 24));
+        if (diffDays === 1) newStreak = checkinState.streak + 1;
+      }
+
+      let idx = checkinState.nextDayIndex;
+      if (idx >= 30) idx = checkinState.days.indexOf(false);
+      if (idx === -1) {
+        checkinMsg.innerHTML = "30 天已经全部点亮啦，你太猛了。";
+        return;
+      }
+
+      checkinState.days[idx] = true;
+      checkinState.nextDayIndex = idx + 1;
+      checkinState.lastDate = today;
+      checkinState.streak = newStreak;
+      saveCheckin();
+      updateCheckinUI();
+
+      let encourage = "打卡成功！今天也算没白过。";
+      if (newStreak === 1) encourage = "打卡成功，好的开始，明天继续。";
+      else if (newStreak === 2) encourage = "连续两天了，手感来了。";
+      else if (newStreak >= 3) encourage = "打卡成功，连续 " + newStreak + " 天，有点东西。";
+
+      let msgHtml = encourage;
+      if (newStreak >= 3) {
+        msgHtml += '<span class="tease">' + getTeaseLine() + '</span>';
+      }
+      checkinMsg.innerHTML = msgHtml;
+    }
+
+    let pressTimer = null;
+    let holdInterval = null;
+    let longPressed = false;
+
+    checkinBtn.addEventListener("mousedown", function () {
+      longPressed = false;
+      pressTimer = setTimeout(function () {
+        longPressed = true;
+        holdInterval = setInterval(function () {
+          spawnFallingEmoji();
+        }, 220);
+      }, 450);
+    });
+
+    function endPress() {
+      if (pressTimer) { clearTimeout(pressTimer); pressTimer = null; }
+      if (holdInterval) { clearInterval(holdInterval); holdInterval = null; }
+    }
+
+    checkinBtn.addEventListener("mouseup", function () {
+      endPress();
+      if (!longPressed) handleCheckinClick();
+    });
+
+    checkinBtn.addEventListener("mouseleave", endPress);
+
+    checkinBtn.addEventListener("touchstart", function (e) {
+      longPressed = false;
+      pressTimer = setTimeout(function () {
+        longPressed = true;
+        holdInterval = setInterval(function () {
+          spawnFallingEmoji();
+        }, 220);
+      }, 450);
+    }, { passive: true });
+
+    checkinBtn.addEventListener("touchend", function (e) {
+      endPress();
+      if (!longPressed) {
+        e.preventDefault();
+        handleCheckinClick();
+      }
+    });
+
+    loadCheckin();
+    updateCheckinUI();
+    renderStretchCards();
+  </script>
+</body>
+</html>
